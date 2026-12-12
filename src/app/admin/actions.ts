@@ -1052,7 +1052,7 @@ const siteInputSchema = z.object({
     .trim()
     .min(1)
     .max(100)
-    .refine(isUsableTimezone, { message: "unknown timezone" }),
+    .refine(isUsableTimezone, { error: "unknown timezone" }),
   refreshProfileId: z.uuid().nullish(),
   themeId: z.uuid().nullish(),
   contentInstanceId: z.uuid().nullish(),

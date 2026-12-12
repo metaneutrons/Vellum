@@ -92,7 +92,7 @@ export const scheduleRuleSchema = z.object({
     .max(7)
     .default([])
     .refine((days) => new Set(days).size === days.length, {
-      message: "Schedule days must be unique",
+      error: "Schedule days must be unique",
     }),
   /** Start hour (0-23) */
   startHour: z.number().min(0).max(23.75).multipleOf(0.25),
@@ -159,7 +159,7 @@ export const refreshProfileSchema = z
             (step, index) => index === 0 || step >= (steps[index - 1] ?? Number.NEGATIVE_INFINITY)
           ),
         {
-          message: "Retry delays must be non-decreasing",
+          error: "Retry delays must be non-decreasing",
         }
       ),
     /**
