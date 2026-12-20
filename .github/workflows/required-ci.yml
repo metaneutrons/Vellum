@@ -132,6 +132,10 @@ jobs:
         run: pnpm db:check
       - name: Release configuration
         run: pnpm release:check
+      - name: PostgreSQL major upgrade policy
+        run: |
+          node --test scripts/check-postgres-image.test.mjs
+          node scripts/check-postgres-image.mjs
 
   test:
     name: Test

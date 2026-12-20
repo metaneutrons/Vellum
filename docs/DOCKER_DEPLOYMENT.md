@@ -126,6 +126,16 @@ an explicit maintenance operation.
 
 ### PostgreSQL major upgrades
 
+The required CI gate independently checks the Compose image against the approved
+major in `scripts/check-postgres-image.mjs`. Digest refreshes and patch updates
+within that major remain eligible for automatic merging; any other major or
+unpinned image fails the gate, including on manually merged pull requests.
+Dependabot may still propose a major upgrade for review. Do not change the
+approved major merely to make such a PR green: a dedicated migration PR must
+document the source and target majors, validate backup and restore on a disposable
+database with representative Vellum data, and verify application startup and
+rollback before changing the approved major and the Compose image.
+
 New stacks use PostgreSQL 19. Existing PostgreSQL 18 stacks should retain their
 current database image and mount when upgrading Vellum; neither the server nor
 the updater requires a PostgreSQL major upgrade. Do not simply replace the
