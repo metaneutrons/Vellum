@@ -15,8 +15,8 @@ import type { SleepContext } from "../index";
  * (d) otherwise the result is 900
  */
 describe("Property 5: Sleep duration computation follows priority rules", () => {
-  it("USB powered always returns 60", () => {
-    fc.assert(
+  it("USB powered always returns 60", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 }),
         fc.option(fc.date()),
@@ -35,8 +35,8 @@ describe("Property 5: Sleep duration computation follows priority rules", () => 
     );
   });
 
-  it("battery < 20% returns 3600", () => {
-    fc.assert(
+  it("battery < 20% returns 3600", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 19 }),
         fc.option(fc.date()),
@@ -55,8 +55,8 @@ describe("Property 5: Sleep duration computation follows priority rules", () => 
     );
   });
 
-  it("battery >= 20%, meeting within 20min returns (diff - 5min)", () => {
-    fc.assert(
+  it("battery >= 20%, meeting within 20min returns (diff - 5min)", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 20, max: 100 }),
         fc
@@ -81,8 +81,8 @@ describe("Property 5: Sleep duration computation follows priority rules", () => 
     );
   });
 
-  it("battery >= 20%, no imminent meeting returns 900", () => {
-    fc.assert(
+  it("battery >= 20%, no imminent meeting returns 900", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 20, max: 100 }), fc.date(), (batteryLevel, now) => {
         // nextEventStart is null (no upcoming meeting)
         const ctx: SleepContext = {
@@ -97,8 +97,8 @@ describe("Property 5: Sleep duration computation follows priority rules", () => 
     );
   });
 
-  it("battery >= 20%, meeting more than 20min away returns 900", () => {
-    fc.assert(
+  it("battery >= 20%, meeting more than 20min away returns 900", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 20, max: 100 }),
         fc.date(),
@@ -129,8 +129,8 @@ describe("Property 5: Sleep duration computation follows priority rules", () => 
  * [baseDuration, baseDuration + 10].
  */
 describe("Property 6: Jitter stays within bounds", () => {
-  it("result is in [baseDuration, baseDuration + maxJitter]", () => {
-    fc.assert(
+  it("result is in [baseDuration, baseDuration + maxJitter]", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 86400 }),
         fc.integer({ min: 0, max: 60 }),
@@ -156,7 +156,7 @@ describe("Property 6: Jitter stays within bounds", () => {
  * which is the value that will populate that header.
  */
 describe("Property 17: Render response always includes sleep duration header", () => {
-  it("computeSleepDuration always returns a non-negative integer for any valid context", () => {
+  it("computeSleepDuration always returns a non-negative integer for any valid context", async () => {
     const arbSleepContext: fc.Arbitrary<SleepContext> = fc.record({
       powerSource: fc.constantFrom("usb" as const, "battery" as const),
       batteryLevel: fc.integer({ min: 0, max: 100 }),
@@ -164,7 +164,7 @@ describe("Property 17: Render response always includes sleep duration header", (
       now: fc.date({ min: new Date(0), max: new Date("2100-01-01") }),
     });
 
-    fc.assert(
+    await fc.assert(
       fc.property(arbSleepContext, (ctx) => {
         const result = computeSleepDuration(ctx);
         expect(result).toBeGreaterThanOrEqual(0);

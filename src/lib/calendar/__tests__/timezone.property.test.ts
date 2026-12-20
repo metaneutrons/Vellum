@@ -35,8 +35,8 @@ const arbDate = fc.date({
  * the original UTC datetime (same instant in time).
  */
 describe("Property 4: Timezone conversion round-trip", () => {
-  it("toRoomTime then toUTC preserves the original UTC instant", () => {
-    fc.assert(
+  it("toRoomTime then toUTC preserves the original UTC instant", async () => {
+    await fc.assert(
       fc.property(arbDate, arbTimezone, (utcDate, timezone) => {
         const roomTime = toRoomTime(utcDate, timezone);
         const backToUtc = toUTC(roomTime);

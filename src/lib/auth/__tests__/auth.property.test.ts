@@ -67,7 +67,7 @@ const arbMac = fc.stringMatching(/^[0-9A-F]{12}$/).map((s) => s.match(/.{2}/g)!.
 describe("Property 10: Unknown MAC registration creates pending device", () => {
   it("handleHello with unknown MAC creates pending device and returns pending status", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, async (mac) => {
+      fc.property(arbMac, async (mac) => {
         const repo = createInMemoryRepo();
 
         const result = await handleHello(mac, null, undefined, repo);
@@ -97,7 +97,7 @@ describe("Property 10: Unknown MAC registration creates pending device", () => {
 describe("Property 11: Approved device receives an ENCRYPTED token, only to its enrolled key", () => {
   it("after approveDevice, handleHello returns the token encrypted to the enrolled key (never plaintext)", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, async (mac) => {
+      fc.property(arbMac, async (mac) => {
         const repo = createInMemoryRepo();
         const deviceKey = genDeviceKeyBase64();
 
@@ -158,7 +158,7 @@ describe("Property 11: Approved device receives an ENCRYPTED token, only to its 
 describe("Property 12: Invalid or missing token returns 401", () => {
   it("validateToken rejects empty token", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, async (mac) => {
+      fc.property(arbMac, async (mac) => {
         const repo = createInMemoryRepo();
         await handleHello(mac, null, undefined, repo);
         await approveDevice(mac, repo);
@@ -172,7 +172,7 @@ describe("Property 12: Invalid or missing token returns 401", () => {
 
   it("validateToken rejects wrong token for approved device", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, fakeToken) => {
+      fc.property(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, fakeToken) => {
         const repo = createInMemoryRepo();
         await handleHello(mac, null, undefined, repo);
         await approveDevice(mac, repo);
@@ -190,7 +190,7 @@ describe("Property 12: Invalid or missing token returns 401", () => {
 
   it("validateToken rejects unknown MAC", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, token) => {
+      fc.property(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, token) => {
         const repo = createInMemoryRepo();
         // Don't register the device at all
         const valid = await validateToken(mac, token, repo);
@@ -202,7 +202,7 @@ describe("Property 12: Invalid or missing token returns 401", () => {
 
   it("validateToken rejects pending device even with a token string", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, token) => {
+      fc.property(arbMac, fc.stringMatching(/^[0-9a-f]{64}$/), async (mac, token) => {
         const repo = createInMemoryRepo();
         await handleHello(mac, null, undefined, repo);
         // Device is pending, not approved
@@ -216,7 +216,7 @@ describe("Property 12: Invalid or missing token returns 401", () => {
 
   it("validateToken accepts correct token for approved device", async () => {
     await fc.assert(
-      fc.asyncProperty(arbMac, async (mac) => {
+      fc.property(arbMac, async (mac) => {
         const repo = createInMemoryRepo();
         await handleHello(mac, null, undefined, repo);
         await approveDevice(mac, repo);
