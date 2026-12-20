@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.24.1](https://github.com/metaneutrons/Vellum/compare/v1.24.0...v1.24.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** migrate property tests to fast-check 5 ([#435](https://github.com/metaneutrons/Vellum/issues/435)) ([57e5d75](https://github.com/metaneutrons/Vellum/commit/57e5d75ad376475361cd38575b1f98c7b27a575d))
+* **deps:** patch vulnerable development dependencies ([#437](https://github.com/metaneutrons/Vellum/issues/437)) ([824aea6](https://github.com/metaneutrons/Vellum/commit/824aea613f21eb8eace09869dc3ceb37e07e15d8))
+
 ## [1.24.0](https://github.com/metaneutrons/Vellum/compare/v1.23.4...v1.24.0) (2026-11-12)
 
 
