@@ -26,7 +26,7 @@ const arbCalendarEvents = fc.array(arbCalendarEvent, { minLength: 1, maxLength: 
  */
 describe("Property 1: Room policy transforms public and private events correctly under 'Show All'", () => {
   it("public events keep subject/organizer, private events become 'Booked by [Organizer]' with lock icon", async () => {
-    fc.assert(
+    await fc.assert(
       fc.property(arbCalendarEvents, (events) => {
         const result = applyRoomPolicy(events, "Show All");
 
@@ -66,8 +66,8 @@ describe("Property 1: Room policy transforms public and private events correctly
  * be present.
  */
 describe('Property 2: "Hide Subject" policy replaces all subjects with "Reserved"', () => {
-  it("all events get 'Reserved' subject with time preserved", () => {
-    fc.assert(
+  it("all events get 'Reserved' subject with time preserved", async () => {
+    await fc.assert(
       fc.property(arbCalendarEvents, (events) => {
         const result = applyRoomPolicy(events, "Hide Subject");
 
@@ -96,8 +96,8 @@ describe('Property 2: "Hide Subject" policy replaces all subjects with "Reserved
  * organizer names, or time ranges exposed.
  */
 describe('Property 3: "Hide All" policy produces only FREE/BUSY status', () => {
-  it("returns empty array — no event details exposed", () => {
-    fc.assert(
+  it("returns empty array — no event details exposed", async () => {
+    await fc.assert(
       fc.property(arbCalendarEvents, (events) => {
         const result = applyRoomPolicy(events, "Hide All");
 

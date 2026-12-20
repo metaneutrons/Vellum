@@ -30,8 +30,8 @@ function sanitizeJson(val: unknown): unknown {
  * where `status` is either "ok" or "error".
  */
 describe("Property 15: All JSON responses use consistent envelope format", () => {
-  it("okResponse always produces { status: 'ok', data, error: null }", () => {
-    fc.assert(
+  it("okResponse always produces { status: 'ok', data, error: null }", async () => {
+    await fc.assert(
       fc.property(fc.jsonValue().map(sanitizeJson), (data) => {
         const response = okResponse(data);
 
@@ -51,8 +51,8 @@ describe("Property 15: All JSON responses use consistent envelope format", () =>
     );
   });
 
-  it("errorResponse always produces { status: 'error', data: null, error: string }", () => {
-    fc.assert(
+  it("errorResponse always produces { status: 'error', data: null, error: string }", async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), (message) => {
         const response = errorResponse(message);
 
@@ -92,8 +92,8 @@ describe("Property 16: API response serialization round-trip", () => {
 
   const arbApiResponse = fc.oneof(arbOkResponse, arbErrorResponse);
 
-  it("JSON.parse(JSON.stringify(response)) deeply equals the original", () => {
-    fc.assert(
+  it("JSON.parse(JSON.stringify(response)) deeply equals the original", async () => {
+    await fc.assert(
       fc.property(arbApiResponse, (response) => {
         const json = JSON.stringify(response);
         const parsed = JSON.parse(json);

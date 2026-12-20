@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { floydSteinbergDither, type ColorPalette } from "../dither";
 import {
   renderTimeline as renderLayout,
@@ -26,8 +26,8 @@ describe("Property 7: Dithered output contains only palette indices and preserve
     { minLength: 1, maxLength: 8 }
   );
 
-  it("output has exactly width × height entries and every entry is a valid palette index", () => {
-    fc.assert(
+  it("output has exactly width × height entries and every entry is a valid palette index", async () => {
+    await fc.assert(
       fc.property(arbDimension, arbDimension, arbPalette, (width, height, palette) => {
         // Generate random RGBA image data
         const size = width * height * 4;
@@ -82,10 +82,10 @@ describe("Property 8: Render layout contains required visual elements", () => {
     });
   };
 
-  it("canvas is 800x480 and contains rendered content for room name, status, events, and timestamp", () => {
+  it("canvas is 800x480 and contains rendered content for room name, status, events, and timestamp", async () => {
     const now = new Date("2025-06-15T10:00:00Z");
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         arbRoomName,
         fc.array(arbDisplayEvent(now), { minLength: 0, maxLength: 5 }),
@@ -180,8 +180,8 @@ describe("Property 9: Stale calendar data triggers fail-safe", () => {
     .date({ min: new Date("2020-01-01"), max: new Date("2030-12-31") })
     .filter((d) => !isNaN(d.getTime()));
 
-  it("renderOfflineLayout produces 800x480 canvas with content in the center region", () => {
-    fc.assert(
+  it("renderOfflineLayout produces 800x480 canvas with content in the center region", async () => {
+    await fc.assert(
       fc.property(arbRoomName, arbNow, (roomName, now) => {
         const canvas = renderOfflineLayout({
           roomName,
@@ -229,8 +229,8 @@ describe("Property 9: Stale calendar data triggers fail-safe", () => {
     );
   });
 
-  it("stale data (fetchedAt > 4 hours ago) should use offline layout instead of normal layout", () => {
-    fc.assert(
+  it("stale data (fetchedAt > 4 hours ago) should use offline layout instead of normal layout", async () => {
+    await fc.assert(
       fc.property(arbRoomName, arbNow, (roomName, now) => {
         // Simulate stale scenario: fetchedAt is more than 4 hours before now
         const staleCutoff = new Date(now.getTime() - 4 * 60 * 60 * 1000);

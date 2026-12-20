@@ -36,8 +36,8 @@ const arbFirmwareVer = fc
  * matching MAC and header values.
  */
 describe("Property 13: Telemetry headers are logged with correct MAC association", () => {
-  it("extractTelemetry parses all telemetry headers into a correct entry shape", () => {
-    fc.assert(
+  it("extractTelemetry parses all telemetry headers into a correct entry shape", async () => {
+    await fc.assert(
       fc.property(
         arbMac,
         arbBatteryVoltage,
@@ -165,8 +165,8 @@ describe("Property 13: Telemetry headers are logged with correct MAC association
     });
   });
 
-  it("extractTelemetry returns null when no telemetry headers are present", () => {
-    fc.assert(
+  it("extractTelemetry returns null when no telemetry headers are present", async () => {
+    await fc.assert(
       fc.property(arbMac, (mac) => {
         void mac; // MAC is irrelevant here — testing header absence
         const headers = new Headers();

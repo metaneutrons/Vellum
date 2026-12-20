@@ -25,7 +25,7 @@ describe("Property 14: Missing required parameters return HTTP 400", () => {
     );
 
     await fc.assert(
-      fc.asyncProperty(arbInvalidBody, async (body) => {
+      fc.property(arbInvalidBody, async (body) => {
         const result = validateRequest(helloRequestSchema, body);
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -52,7 +52,7 @@ describe("Property 14: Missing required parameters return HTTP 400", () => {
     );
 
     await fc.assert(
-      fc.asyncProperty(arbInvalidBody, async (body) => {
+      fc.property(arbInvalidBody, async (body) => {
         const result = validateRequest(reportRequestSchema, body);
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -79,7 +79,7 @@ describe("Property 14: Missing required parameters return HTTP 400", () => {
     );
 
     await fc.assert(
-      fc.asyncProperty(arbInvalidQuery, async (query) => {
+      fc.property(arbInvalidQuery, async (query) => {
         const result = validateRequest(renderQuerySchema, query);
         expect(result.success).toBe(false);
         if (!result.success) {
