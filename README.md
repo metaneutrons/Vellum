@@ -154,6 +154,13 @@ deployment, replace `releases/latest/download` with `releases/download/vX.Y.Z`.
 
 ### Upgrade an existing Compose installation
 
+> [!IMPORTANT]
+> New installations use PostgreSQL 19. Existing PostgreSQL 18 installations
+> can continue using their current database image and mount. Do not replace
+> the PostgreSQL service with the new template until the data has been
+> [migrated to PostgreSQL 19](docs/DOCKER_DEPLOYMENT.md#postgresql-major-upgrades).
+> The Vellum server and updater can be upgraded independently of PostgreSQL.
+
 If **System → Vellum Server** says that the update service is unavailable, the
 stack either predates the `updater` service, is missing its configuration, or
 cannot currently reach it. This is a one-time host administration task. The Web

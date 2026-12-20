@@ -124,6 +124,22 @@ unsupported major database upgrade. Dependabot proposes reviewed digest updates
 for the Compose file; applying a new Compose release to an existing host remains
 an explicit maintenance operation.
 
+### PostgreSQL major upgrades
+
+New stacks use PostgreSQL 19. Existing PostgreSQL 18 stacks should retain their
+current database image and mount when upgrading Vellum; neither the server nor
+the updater requires a PostgreSQL major upgrade. Do not simply replace the
+database image or point PostgreSQL 19 at an existing PostgreSQL 18 cluster.
+
+Treat the database upgrade as a separate maintenance operation. Take a verified
+logical backup, plan downtime, and migrate to a separate PostgreSQL 19 cluster
+using a dump and restore or the official
+[PostgreSQL major upgrade procedure](https://www.postgresql.org/docs/19/pgupgrade.html).
+Verify the restored data and application connectivity before switching the
+stack to the new cluster. Keep the original database and backup until recovery
+has been verified. Ordinary Vellum self-updates leave the PostgreSQL container
+and its data untouched.
+
 The server listens only on host loopback port 3000. Terminate TLS in the host's
 reverse proxy and keep the service internal as required by the site network.
 
